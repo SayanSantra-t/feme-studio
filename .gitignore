@@ -1,0 +1,4 @@
+voices/*.mp3
+*.onnx
+__pycache__/
+.DS_Store
