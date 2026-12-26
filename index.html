@@ -138,45 +138,6 @@
     box-shadow: 0 0 14px rgba(255,122,182,0.28);
   }
   #mobile-nav { display: none; }
-  /* Pop-Out Desktop Companion (Document PiP) — Pure Character Only; Click Model to Reveal Options */
-  html.pip-html, body.pip-window {
-    margin: 0 !important; padding: 0 !important;
-    width: 100vw !important; height: 100vh !important;
-    overflow: hidden !important; background: #0c0a14 !important;
-    border: 0 !important; outline: 0 !important;
-  }
-  body.pip-window #stage {
-    width: 100vw !important; height: 100vh !important;
-    border-radius: 0 !important; border: 0 !important;
-    box-shadow: none !important; outline: 0 !important;
-    margin: 0 !important; padding: 0 !important;
-  }
-  body.pip-window .pip-hide { display: none !important; }
-  body.pip-window #normal-hint { display: none !important; }
-  body.pip-window #pip-mini-bar {
-    display: flex !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: translateY(-6px);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-  }
-  body.pip-window #hud-mood {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: translateY(-6px);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-  }
-  body.pip-window.pip-controls-open #pip-mini-bar,
-  body.pip-window.pip-controls-open #hud-mood {
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: translateY(0);
-  }
-  body.pip-window #voice-toast {
-    bottom: 10px !important; max-width: 94vw !important;
-    padding: 5px 10px !important; font-size: 11px !important;
-  }
-  #pip-mini-bar { display: none; }
   .mood-pill {
     transition: all 0.25s ease;
   }
@@ -355,17 +316,17 @@
   <main id="stage" class="stage-cyber relative rounded-2xl overflow-hidden border border-white/10 flex items-center justify-center">
     <!-- Top HUD -->
     <div class="absolute top-3 left-3 z-20 flex items-center gap-2 flex-wrap">
-      <div class="glass rounded-full px-3 py-1 text-[11px] font-semibold flex items-center gap-1.5 pip-hide">
+      <div class="glass rounded-full px-3 py-1 text-[11px] font-semibold flex items-center gap-1.5">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
         <span id="hud-fps">60 FPS</span>
       </div>
-      <div class="glass rounded-full px-3 py-1 text-[11px] text-slate-200 font-semibold pip-hide" id="hud-char-badge">
+      <div class="glass rounded-full px-3 py-1 text-[11px] text-slate-200 font-semibold" id="hud-char-badge">
         Feme Soul
       </div>
-      <div class="glass rounded-full px-3 py-1 text-[11px] text-slate-200 hud-hide-mob pip-hide">
+      <div class="glass rounded-full px-3 py-1 text-[11px] text-slate-200 hud-hide-mob">
         Layers: <span id="hud-layers" class="text-pink-300 font-semibold">41/41</span>
       </div>
-      <div class="glass rounded-full px-3 py-1 text-[11px] font-mono text-slate-300 hidden xl:block pip-hide" id="hud-angles">
+      <div class="glass rounded-full px-3 py-1 text-[11px] font-mono text-slate-300 hidden xl:block" id="hud-angles">
         X:0° Y:0° Z:0°
       </div>
       <div id="hud-mood" class="glass mood-pill rounded-full px-2.5 py-1 text-[10px] font-semibold text-pink-200 flex items-center gap-1" title="Autonomous Companion Mood">
@@ -374,7 +335,7 @@
     </div>
 
     <!-- Top-Right Stage Controls -->
-    <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5 flex-wrap justify-end pip-hide">
+    <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5 flex-wrap justify-end">
       <div id="voice-lang-wrap" class="glass rounded-full p-0.5 flex items-center gap-0.5 border border-pink-400/30" title="Feme Soul Voice Language">
         <button data-lang="en" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] font-bold text-slate-300 hover:text-white transition">EN</button>
         <button data-lang="jp" class="lang-btn rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-pink-500/35 text-white border border-pink-400/50 transition">JP</button>
@@ -387,23 +348,12 @@
         <span id="voice-dot" class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
         <span id="voice-label">Voice: ON</span>
       </button>
-      <button id="btn-popout" class="glass chip rounded-full px-2.5 py-1 text-[11px] font-semibold text-amber-200 border-amber-400/35 flex items-center gap-1 hud-hide-mob" title="Pop character out into an always-on-top desktop corner companion">
-        <span>⧉ Pop Out</span>
-      </button>
       <button id="stage-quick-switch" class="glass chip rounded-full px-2.5 py-1 text-[11px] font-semibold text-pink-200 flex items-center gap-1">
         <span>Switch → Aiko ♥</span>
       </button>
       <button id="btn-mobile-full" class="glass chip rounded-full w-7 h-7 text-xs font-bold text-pink-200 items-center justify-center" title="Toggle Fullscreen Stage">⤢</button>
     </div>
 
-    <!-- Floating Hover Controls inside Pop-Out Desktop Companion -->
-    <div id="pip-mini-bar" class="absolute top-2 right-2 z-30 items-center gap-1">
-      <button id="pip-btn-sound" class="glass chip active rounded-full px-2 py-0.5 text-[10px] font-semibold text-pink-200" title="Toggle Voice Sound">🔊</button>
-      <button id="pip-btn-talk" class="glass chip rounded-full px-2 py-0.5 text-[10px] font-semibold text-pink-200" title="Play a random dialogue">🎲</button>
-      <button id="pip-btn-auto" class="glass chip active rounded-full px-2 py-0.5 text-[10px] font-semibold text-emerald-200" title="Toggle Auto-Life">Auto</button>
-      <button id="pip-btn-switch" class="glass chip rounded-full px-2 py-0.5 text-[10px] font-semibold text-pink-200" title="Switch character">⇄</button>
-      <button id="pip-btn-dock" class="glass chip rounded-full px-2 py-0.5 text-[10px] font-semibold text-amber-200" title="Return to main studio">↩</button>
-    </div>
 
     <!-- Interactive Voice Subtitle Pill (with Replay Button) -->
     <div id="voice-toast" class="opacity-0 pointer-events-none transition-opacity duration-200 absolute bottom-11 left-1/2 -translate-x-1/2 z-30 glass rounded-2xl px-4 py-2 max-w-[min(90%,480px)] text-center border border-pink-400/40 shadow-lg flex items-center gap-2.5">
@@ -498,14 +448,6 @@
   </nav>
 </div>
 
-<!-- Stage Placeholder shown in main window while Pop-Out Companion is active -->
-<div id="pip-placeholder" class="hidden fixed inset-0 z-30 pointer-events-none items-center justify-center">
-  <div class="pointer-events-auto glass rounded-2xl p-5 max-w-xs text-center border border-pink-400/35 shadow-2xl flex flex-col items-center gap-2.5">
-    <div class="text-sm font-bold text-pink-200">Desktop Companion Active ⧉</div>
-    <p class="text-xs text-slate-300 leading-relaxed">Your character is floating outside the browser! Move it to your taskbar corner — she changes moods over time, asks for attention, and gets sleepy if ignored.</p>
-    <button id="btn-pip-return" class="chip active rounded-xl px-4 py-1.5 text-xs font-semibold">Return to Studio</button>
-  </div>
-</div>
 
 <!-- Credits & Licenses Modal -->
 <div id="credits-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm items-center justify-center p-4">
@@ -651,9 +593,8 @@ const VOICES = {"femesoul":{"en":{"expr":{"neutral":{"uri":"data:audio/mpeg;base
     r.readout.textContent = Number(P[id]).toFixed(r.step < 0.1 ? 2 : 1);
   }
 
-  // === INTERACTIVE VOICE ENGINE (MP3 + LIVE LIP-SYNC + SUBTITLE PILL + PIP AUDIO) ===
+  // === INTERACTIVE VOICE ENGINE (MP3 + LIVE LIP-SYNC + SUBTITLE PILL) ===
   let currentAudio = null;
-  let pipAudioEl = null;
 
   function playVoiceAudio(uri, dur, volume = 0.95, onDone) {
     if (!state.voiceEnabled || !uri) return;
@@ -661,39 +602,13 @@ const VOICES = {"femesoul":{"en":{"expr":{"neutral":{"uri":"data:audio/mpeg;base
     const finish = () => { speakingUntil = 0; if (onDone) onDone(); };
     try {
       if (currentAudio) { try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {} }
-      if (pipWin && !pipWin.closed) {
-        if (!pipAudioEl || pipAudioEl.ownerDocument !== pipWin.document) {
-          pipAudioEl = pipWin.document.createElement('audio');
-          pipAudioEl.preload = 'auto';
-          pipAudioEl.style.display = 'none';
-          pipWin.document.body.appendChild(pipAudioEl);
-        }
-        pipAudioEl.pause();
-        pipAudioEl.src = uri;
-        pipAudioEl.volume = volume;
-        pipAudioEl.currentTime = 0;
-        pipAudioEl.onended = finish;
-        const p = pipAudioEl.play();
-        if (p && p.catch) {
-          p.catch(() => {
-            try {
-              const alt = new pipWin.Audio(uri);
-              alt.volume = volume;
-              alt.onended = finish;
-              currentAudio = alt;
-              alt.play().catch(() => {});
-            } catch (e2) {}
-          });
-        }
-        return;
-      }
-      if (pipAudioEl) { try { pipAudioEl.pause(); } catch (e) {} }
       currentAudio = new Audio(uri);
       currentAudio.volume = volume;
       currentAudio.onended = finish;
       currentAudio.play().catch(() => {});
     } catch (e) {}
   }
+
   let toastTimer = null;
   let speakingUntil = 0;
   let lastVoiceCall = null;
@@ -1306,10 +1221,6 @@ const VOICES = {"femesoul":{"en":{"expr":{"neutral":{"uri":"data:audio/mpeg;base
 
     state.blinkPhase = 0.01;
     const z = detectZone(mx, my);
-    if (pipWin && !pipWin.closed) {
-      if (z) showPipControlsTemporarily();
-      else hidePipControls();
-    }
     if (!z) return;
 
     if (state.activeChar === 'femesoul') {
@@ -1549,7 +1460,6 @@ const VOICES = {"femesoul":{"en":{"expr":{"neutral":{"uri":"data:audio/mpeg;base
   function toggleAutoLife() {
     state.autoLife = !state.autoLife;
     document.getElementById('btn-autolife').classList.toggle('active', state.autoLife);
-    document.getElementById('pip-btn-auto').classList.toggle('active', state.autoLife);
     document.getElementById('autolife-dot').className = state.autoLife
       ? 'w-1.5 h-1.5 rounded-full bg-emerald-400'
       : 'w-1.5 h-1.5 rounded-full bg-slate-500';
@@ -1563,187 +1473,6 @@ const VOICES = {"femesoul":{"en":{"expr":{"neutral":{"uri":"data:audio/mpeg;base
     }
   }
   document.getElementById('btn-autolife').addEventListener('click', toggleAutoLife);
-  document.getElementById('pip-btn-auto').addEventListener('click', toggleAutoLife);
-  document.getElementById('pip-btn-talk').addEventListener('click', () => {
-    registerInteraction();
-    speakRandomCompanionLine('playful');
-  });
-  document.getElementById('pip-btn-switch').addEventListener('click', () => {
-    registerInteraction();
-    switchCharacter(state.activeChar === 'femesoul' ? 'aiko' : 'femesoul');
-  });
-
-  // Reset idle timer whenever user clicks canvas or picks an expression
-  rigCanvas.addEventListener('click', () => registerInteraction());
-  exprGrid.addEventListener('click', () => registerInteraction());
-
-  // === POP-OUT DESKTOP COMPANION (Document Picture-in-Picture API) ===
-  let pipWin = null;
-  const stageParent = stageEl.parentElement;
-  const stageNextSibling = stageEl.nextElementSibling;
-  const pipPlaceholder = document.getElementById('pip-placeholder');
-
-  function dockBackToStudio() {
-    if (pipWin) {
-      try { pipWin.close(); } catch (e) {}
-      pipWin = null;
-    }
-    if (stageEl.parentElement !== stageParent) {
-      stageParent.insertBefore(stageEl, stageNextSibling);
-    }
-    pipPlaceholder.classList.add('hidden');
-    pipPlaceholder.classList.remove('flex');
-    requestAnimationFrame(resize);
-  }
-
-  async function openPopOutCompanion() {
-    if (pipWin) { dockBackToStudio(); return; }
-    if (!('documentPictureInPicture' in window)) {
-      // Friendly toast explaining browser support
-      voiceToastZone.textContent = 'Pop-Out Desktop Companion';
-      voiceToastText.textContent = 'Always-on-top Pop-Out requires desktop Chrome, Edge, Brave, or BrowserOS.';
-      voiceToastSub.classList.add('hidden');
-      voiceToast.style.opacity = '1';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { voiceToast.style.opacity = '0'; }, 4000);
-      return;
-    }
-    try {
-      pipWin = await window.documentPictureInPicture.requestWindow({
-        width: 310,
-        height: 420,
-        disallowReturnToOpener: true
-      });
-      // Copy all stylesheets into PiP window so Tailwind & glass UI render identically
-      Array.from(document.styleSheets).forEach(sheet => {
-        try {
-          if (sheet.href) {
-            const lk = pipWin.document.createElement('link');
-            lk.rel = 'stylesheet'; lk.href = sheet.href;
-            pipWin.document.head.appendChild(lk);
-          } else if (sheet.cssRules) {
-            const st = pipWin.document.createElement('style');
-            st.textContent = Array.from(sheet.cssRules).map(r => r.cssText).join('\n');
-            pipWin.document.head.appendChild(st);
-          }
-        } catch (e) {}
-      });
-      pipWin.document.title = 'Feme Soul';
-      pipWin.document.documentElement.className = 'pip-html';
-      pipWin.document.body.className = 'pip-window';
-      pipWin.document.body.appendChild(stageEl);
-
-      // Dedicated PiP-owned <audio> element so audio plays reliably even when main browser is minimized
-      pipAudioEl = pipWin.document.createElement('audio');
-      pipAudioEl.preload = 'auto';
-      pipAudioEl.style.display = 'none';
-      pipWin.document.body.appendChild(pipAudioEl);
-      if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
-      // Unlock audio element inside PiP window on first user interaction
-      const unlockPipAudio = () => {
-        try {
-          if (pipAudioEl && pipAudioEl.paused && !pipAudioEl.src) {
-            pipAudioEl.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-            pipAudioEl.volume = 0.01;
-            pipAudioEl.play().then(() => { pipAudioEl.pause(); pipAudioEl.volume = 0.95; }).catch(() => {});
-          }
-        } catch (e) {}
-      };
-      unlockPipAudio();
-      pipWin.addEventListener('pointerdown', unlockPipAudio, { once: true });
-
-      pipPlaceholder.classList.remove('hidden');
-      pipPlaceholder.classList.add('flex');
-
-      // Enable Auto-Life automatically in Pop-Out mode
-      if (!state.autoLife) toggleAutoLife();
-      // Keep live mouse-following active in Pop-Out mode!
-      state.mode = 'cursor';
-      document.querySelectorAll('#mode-grid .chip').forEach(x => x.classList.toggle('active', x.dataset.mode === 'cursor'));
-      // Smoothly track mouse anywhere inside the PiP window & relax when cursor leaves
-      pipWin.addEventListener('pointermove', e => {
-        const r = rigCanvas.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) {
-          state.pointerX = Math.max(-1.2, Math.min(1.2, ((e.clientX - r.left) / r.width - 0.5) * 2));
-          state.pointerY = Math.max(-1.2, Math.min(1.2, ((e.clientY - r.top) / r.height - 0.5) * 2));
-        }
-      });
-      pipWin.document.addEventListener('pointerleave', () => {
-        state.pointerX = 0;
-        state.pointerY = 0;
-      });
-
-      // Start with all options hidden — pure character only until clicked!
-      hidePipControls();
-      syncPipSoundBtn();
-
-      pipWin.addEventListener('resize', resize);
-      pipWin.addEventListener('pagehide', () => {
-        clearTimeout(pipControlsTimer);
-        if (pipAudioEl) { try { pipAudioEl.pause(); } catch (e) {} pipAudioEl = null; }
-        pipWin = null;
-        if (stageEl.parentElement !== stageParent) {
-          stageParent.insertBefore(stageEl, stageNextSibling);
-        }
-        pipPlaceholder.classList.add('hidden');
-        pipPlaceholder.classList.remove('flex');
-        requestAnimationFrame(resize);
-        kickAnimationLoop();
-      });
-      setTimeout(resize, 80);
-      setTimeout(resize, 300);
-      kickAnimationLoop();
-    } catch (e) {
-      dockBackToStudio();
-    }
-  }
-
-  let pipControlsTimer = null;
-  let pipBarHovered = false;
-  function showPipControlsTemporarily() {
-    if (!pipWin || pipWin.closed) return;
-    pipWin.document.body.classList.add('pip-controls-open');
-    clearTimeout(pipControlsTimer);
-    if (!pipBarHovered) {
-      pipControlsTimer = setTimeout(() => {
-        if (pipWin && !pipWin.closed && !pipBarHovered) {
-          pipWin.document.body.classList.remove('pip-controls-open');
-        }
-      }, 4500);
-    }
-  }
-  function hidePipControls() {
-    clearTimeout(pipControlsTimer);
-    if (pipWin && !pipWin.closed) {
-      pipWin.document.body.classList.remove('pip-controls-open');
-    }
-  }
-  const pipMiniBarEl = document.getElementById('pip-mini-bar');
-  pipMiniBarEl.addEventListener('pointerenter', () => {
-    pipBarHovered = true;
-    clearTimeout(pipControlsTimer);
-  });
-  pipMiniBarEl.addEventListener('pointerleave', () => {
-    pipBarHovered = false;
-    showPipControlsTemporarily();
-  });
-  const pipBtnSound = document.getElementById('pip-btn-sound');
-  function syncPipSoundBtn() {
-    if (!pipBtnSound) return;
-    pipBtnSound.textContent = state.voiceEnabled ? '🔊' : '🔇';
-    pipBtnSound.classList.toggle('active', state.voiceEnabled);
-  }
-  pipBtnSound.addEventListener('click', e => {
-    e.stopPropagation();
-    document.getElementById('btn-voice-toggle').click();
-    syncPipSoundBtn();
-    showPipControlsTemporarily();
-  });
-  document.getElementById('btn-voice-toggle').addEventListener('click', () => setTimeout(syncPipSoundBtn, 0));
-
-  document.getElementById('btn-popout').addEventListener('click', openPopOutCompanion);
-  document.getElementById('pip-btn-dock').addEventListener('click', dockBackToStudio);
-  document.getElementById('btn-pip-return').addEventListener('click', dockBackToStudio);
 
   // Credits Modal
   const creditsModal = document.getElementById('credits-modal');
@@ -2046,21 +1775,9 @@ const VOICES = {"femesoul":{"en":{"expr":{"neutral":{"uri":"data:audio/mpeg;base
       }
     }
 
-    scheduleFrame();
+    requestAnimationFrame(frame);
   }
-  let activeRafWin = null;
-  let activeRafId = 0;
-  function scheduleFrame() {
-    const targetWin = (pipWin && !pipWin.closed) ? pipWin : window;
-    activeRafWin = targetWin;
-    activeRafId = targetWin.requestAnimationFrame(frame);
-  }
-  function kickAnimationLoop() {
-    try { if (activeRafWin && activeRafId) activeRafWin.cancelAnimationFrame(activeRafId); } catch (e) {}
-    activeRafId = 0;
-    scheduleFrame();
-  }
-  scheduleFrame();
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
