@@ -1,0 +1,11 @@
+{
+  "name": "feme-desktop-companion",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^45.8.2"
+  }
+}
